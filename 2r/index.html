@@ -6,8 +6,8 @@
 		<meta name="mobile-web-app-capable" content="yes">
 		<meta name="apple-mobile-web-app-capable" content="yes">
 		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-		<meta name="apple-mobile-web-app-title" content="奶龙外滩城市生存">
-		<title>奶龙外滩城市生存</title>
+		<meta name="apple-mobile-web-app-title" content="奶龙外滩突围">
+		<title>奶龙外滩突围</title>
 		<style>
 :root {
 	--safe-top: env(safe-area-inset-top, 0px);
@@ -788,13 +788,15 @@ window.addEventListener('nailong-perf-ready', () => {
 		done = true;
 		window.NailongWeb.loadingHiddenMs = performance.now();
 		statusOverlay.remove();
+		document.title = '奶龙外滩突围'; // 引擎启动时会把标题改成工程名
 	}
 	function displayFailureNotice(err, reason) {
 		if (done || failed) return;
 		console.error(err);
 		window.NailongWeb.error = String(err);
 		failed = true;
-		byId('status-reason').textContent = reason || (shown < 80
+		const offline = navigator.onLine === false || shown < 80 || /failed to fetch|load failed|network|connection|failed loading|\b\d{3} : http/i.test(String(err));
+		byId('status-reason').textContent = reason || (offline
 			? '游戏没有下载完，多半是网络断了一下。请检查网络，再点「重试」。'
 			: '游戏没能启动。请关掉别的网页和 App，再点「重试」。');
 		statusOverlay.classList.remove('slow');
